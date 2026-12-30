@@ -5,7 +5,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nebula-atlas-zh-dark.gif">
     <img width="100%" src="./assets/readme/nebula-atlas-zh-light.gif" alt="MemOS 3.0 · 星云 Nebula — 从个体进化到协同进化。 Towards Higher Intelligence through Human–Agent Co-evolution. 人画出星图的轮廓，Agent 标出新星。双方沿着彼此留下的星点补全同一片星云。"/>
   </picture>
-  <p><a href="README.md">English</a> · <strong>中文</strong> · <a href="https://memos-docs.openmem.net/home/overview/">文档</a> · <a href="https://github.com/MemTensor/MemOS/releases">版本发布</a></p>
+  <p><a href="README.md">English</a> · <strong>中文</strong> · <a href="https://memos-docs.openmem.net/home/overview/">文档</a> · <a href="./CHANGELOG_ZH.md"><strong>3.0 更新日志</strong></a> · <a href="https://github.com/MemTensor/MemOS/releases">版本发布</a></p>
 </div>
 
 > **1.0 — Intelligence begins with memory.**\
@@ -195,7 +195,7 @@ Project Memory 让人和 Agent 通过共享证据改进协作方法。我们称�
 
 欢迎用合成或脱敏数据[分享实验](https://github.com/MemTensor/MemOS/discussions)。如果共享记忆曾让 Agent 做出更差的判断，我们尤其想了解原因。请附上原始证据和复现步骤。
 
-[贡献指南](./CONTRIBUTING.md) · [反馈问题](https://github.com/MemTensor/MemOS/issues) · [Discord](https://discord.gg/Txbx3gebZR) · [版本记录](https://github.com/MemTensor/MemOS/releases)
+[贡献指南](./CONTRIBUTING.md) · [反馈问题](https://github.com/MemTensor/MemOS/issues) · [Discord](https://discord.gg/Txbx3gebZR) · [3.0 更新日志](./CHANGELOG_ZH.md) · [版本记录](https://github.com/MemTensor/MemOS/releases)
 
 <details>
 <summary>引用 MemOS 论文（BibTeX）</summary>

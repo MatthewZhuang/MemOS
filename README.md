@@ -5,7 +5,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nebula-atlas-en-dark.gif">
     <img width="100%" src="./assets/readme/nebula-atlas-en-light.gif" alt="MemOS 3.0 · Nebula — From Individual Evolution to Co-evolution. Towards Higher Intelligence through Human–Agent Co-evolution. Human sketches and Agent measurements build on one another, tracing a shared nebula."/>
   </picture>
-  <p><strong>English</strong> · <a href="README_ZH.md">中文</a> · <a href="https://memos-docs.openmem.net/home/overview/">Docs</a> · <a href="https://github.com/MemTensor/MemOS/releases">Releases</a></p>
+  <p><strong>English</strong> · <a href="README_ZH.md">中文</a> · <a href="https://memos-docs.openmem.net/home/overview/">Docs</a> · <a href="./CHANGELOG.md"><strong>3.0 Changelog</strong></a> · <a href="https://github.com/MemTensor/MemOS/releases">Releases</a></p>
 </div>
 
 > **1.0 — Intelligence begins with memory.**
@@ -192,7 +192,7 @@ Back up customizations, pull the new source, rerun `npm ci` and `npm run deploy`
 
 [Share an experiment](https://github.com/MemTensor/MemOS/discussions) using synthetic or anonymized data. We especially welcome cases where shared memory led to a worse decision. Include the original evidence and steps to reproduce it.
 
-[Contributing](./CONTRIBUTING.md) · [Report an issue](https://github.com/MemTensor/MemOS/issues) · [Discord](https://discord.gg/Txbx3gebZR) · [Releases](https://github.com/MemTensor/MemOS/releases)
+[Contributing](./CONTRIBUTING.md) · [Report an issue](https://github.com/MemTensor/MemOS/issues) · [Discord](https://discord.gg/Txbx3gebZR) · [3.0 Changelog](./CHANGELOG.md) · [Releases](https://github.com/MemTensor/MemOS/releases)
 
 <details>
 <summary>Cite the original MemOS papers (BibTeX)</summary>
