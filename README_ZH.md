@@ -3,7 +3,7 @@
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/readme/nebula-atlas-zh-dark.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/nebula-atlas-zh-light.png">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/nebula-atlas-zh-dark.gif">
-    <img width="100%" src="./assets/readme/nebula-atlas-zh-light.gif" alt="MemOS 3.0 · 星云 Nebula — 从个体进化到协同进化。 Towards Higher Intelligence through Human–Agent Co-evolution. 人画出星图的轮廓，Agent 标出新星。双方沿着彼此留下的星点补全同一片星云。"/>
+    <img width="100%" src="./assets/readme/nebula-atlas-zh-light.gif" alt="MemOS 3.0 · 星云 Nebula — 从个体进化到协同进化。 Towards Higher Intelligence through Human–Agent Co-evolution. 人和 Agent 沿多条星轨共同探索，汇合后又点亮了更远的星。"/>
   </picture>
   <p><a href="README.md">English</a> · <strong>中文</strong> · <a href="https://memos-docs.openmem.net/home/overview/">文档</a> · <a href="./CHANGELOG_ZH.md"><strong>3.0 更新日志</strong></a> · <a href="https://github.com/MemTensor/MemOS/releases">版本发布</a></p>
 </div>
