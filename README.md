@@ -129,19 +129,21 @@ These user memory and agent task results predate Project Memory.
 
 ## MemOS 3.0 architecture
 
-People work with multiple agents in parallel. Each group can contribute verified methods and counterexamples to shared memory. Other groups can apply those methods, test their limits and return revisions with evidence that the original contributors can inspect.
+Each person works with a group of agents. One group contributes a memory (v₁). Other groups test it in their own tasks and report supporting evidence or counterexamples. After review, the team can revise when the memory applies and preserve unresolved objections. The original contributor and other authorized members can use v₂ and trace the reasons for the change.
 
-![MemOS 3.0 layered architecture. Memory management covers generation, organization and the memory lifecycle. Explicit memory and model-native state connect to Agent Runtime. Evidence informs revisions. Learned policies guide memory management and scheduling.](./assets/readme/memos-3-architecture-en.svg)
+![MemOS 3.0 co-evolution architecture. People and agents test and revise shared memories. Memory management and scheduling feed explicit and model-native delivery. Evidence on the left revises memories. Policy learning on the right guides management and scheduling.](./assets/readme/memos-3-architecture-en.svg)
 
-**From memory to action.** The infrastructure stores content, versions and sources. Memory management turns authorized sessions and tool traces into candidate memories, organizes them by user or project, and maintains them through validation, revision and archival. The scheduler chooses what to deliver, to whom and when, including when to let participants explore independently. Two paths connect memory to the **Agent Runtime**.
+[Interactive architecture diagram](./assets/readme/memos-3-architecture.html) · Select **Download raw file** on GitHub, then open the HTML file in a browser to explore six paths.
+
+**From memory to action.** Read the center of the diagram from the bottom up. Memory management turns authorized conversations and tool traces into candidate memories, organizes them by user or project, and validates, revises or archives them. The scheduler retrieves current versions the recipient can access. Memory Orchestration will distinguish required constraints from optional experience and decide who receives what and when. It can defer optional guidance to allow independent exploration. Two paths connect memory to the **Agent Runtime**.
 
 - **Explicit memory.** People inspect conclusions, conditions and supporting evidence. Agents use context or skills and test the results in their environment.
-- **Model-native memory (MemOS × MemT).** MemOS selects authorized versions. MemT writes experience to model-local state and reads it during inference. State identifiers link back to the input versions so a revision can flag affected states for review.
+- **Native Memory Integration (MemOS × MemT, coming soon).** MemOS selects authorized versions. MemT writes experience to model-local state and reads it during inference. State identifiers link back to the input versions so a revision can flag affected states for review.
 
 **From action to learning.** The same execution can change both what the system remembers and how it uses memory.
 
 - **Memory feedback.** New evidence can generate a memory, change when an existing one applies or retire a superseded version. The management layer preserves sources and open disagreements. The next participant can trace the change back to its evidence.
-- **Policy Learning.** The system links memory creation, revision and delivery to later outcomes across tasks. Independent review checks memory quality and task performance before either policy changes.
+- **Policy Learning (coming soon).** The system links memory creation, revision and delivery to later outcomes across tasks. Independent review checks memory quality and task performance before either policy changes.
   - **Management policy** guides what to extract, how to group or merge records and when to review, revise or archive them. Changes to factual claims still require evidence.
   - **Scheduling policy** guides which valid memories to share, with whom, when and in what form. It can also defer delivery to allow independent exploration.
 
@@ -152,19 +154,18 @@ People work with multiple agents in parallel. Each group can contribute verified
 | --- | --- | --- |
 | **Agent Runtime** | People and their agents connect through plugins, MCP or APIs. The runtime distinguishes identities, sessions, tool calls and environmental observations. | Authorized actions and outcomes feed memory management and evaluation. |
 | **Explicit memory** | Adapters recheck permissions and versions before presenting evidence to people or providing agents with context and skills. | Content, recipients and delivery receipts are linked to the task. |
-| **Model-native memory** | MemOS tracks input order, permissions and model versions. MemT manages writes, retention and reads of local state. | Inference reads local state. State identifiers and version dependencies return to MemOS. |
+| **Native Memory Integration** | MemOS tracks input order, permissions and model versions. MemT manages writes, retention and reads of local state. | Inference reads local state. State identifiers and version dependencies return to MemOS. |
 | **Memory orchestration** | Resolve resources by task, identity and time. Separate mandatory constraints from optional experience. Choose recipients, timing and format within budget. | Runtime adapters receive a plan. The usage record retains the policy version. |
 | **Generation** | Extract facts, decisions and methods from permitted conversations, actions and outcomes. Attach evidence and conditions. | Candidate memories and source references for organization and validation. |
 | **Organization** | Link evidence by scope and topic, merge duplicates and distinguish complementary claims from unresolved conflicts. | Topics, entries and dependencies that other sessions can retrieve. |
 | **Lifecycle management** | Validate candidates, revise or invalidate memories as evidence changes, and archive superseded versions. | Current versions for the scheduler, with history and reasons for each change. |
-| **User Memory** | Organize preferences and history within the user scope. Project membership alone grants no access to personal memory. | Authorized sessions receive personal context. |
+| **Personal memory** | Organize preferences and history within the user scope. Project membership alone grants no access to personal memory. | Authorized sessions receive personal context. |
 | **Collective Memory** | Project Memory uses a Space for membership and access. A Topic connects episodes, decisions, experience and counterexamples. New evidence can support a revision or remain an open objection. | Other participants can retrieve shared knowledge with conditions, history and sources. |
-| **Memory infrastructure** | MemCube manages textual, activation and parametric memory. Storage, indexing and versioning support full-text, vector and graph retrieval. | The scheduler receives permitted revisions and evidence references. |
 | **Policy Learning** | Compare memory quality, task performance and cost under different management and scheduling rules. Check for gains and regressions. | Release reviewed policies to memory management and orchestration separately, with rollback versions. |
 
 </details>
 
-**Implementation status.** Asterisks mark upcoming capabilities, including joint allocation across participants, the MemOS × MemT interface and learning memory management and scheduling policies across tasks. The open-source tree includes [MemCube](./src/memos/mem_cube), [memory scheduling](./src/memos/mem_scheduler), [Project Memory](./src/memos/project_memory), [decision revisions](./src/memos/project_memory/DECISION_STATUS.md) and [retrieval](./src/memos/project_memory/retrieval.py).
+**Implementation status.** Asterisks mark upcoming capabilities, including Memory Orchestration, Native Memory Integration and Policy Learning. The open-source tree includes [memory scheduling](./src/memos/mem_scheduler), [Project Memory](./src/memos/project_memory), [decision revisions](./src/memos/project_memory/DECISION_STATUS.md) and [retrieval](./src/memos/project_memory/retrieval.py).
 
 ## Build with MemOS
 
