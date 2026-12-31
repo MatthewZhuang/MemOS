@@ -12,7 +12,7 @@
 <text x="92" y="47" text-anchor="start" fill="#16244a" font-size="30" font-weight="730">MemOS 3.0</text>
 <path d="M280 20V55" stroke="#cedaf3" fill="none" stroke-width="1.4"/>
 <text x="300" y="46" text-anchor="start" fill="#16244a" font-size="25" font-weight="640">Memory-driven system-level learning</text>
-<text x="1162" y="45" text-anchor="end" fill="#7041ba" font-size="18" font-weight="630">* Research</text>
+<text x="1162" y="45" text-anchor="end" fill="#7041ba" font-size="18" font-weight="630">* Coming Soon</text>
 <g id="agent-runtime">
 <rect x="78" y="79" width="1086" height="155" rx="10" fill="url(#sky)" stroke="#c3d3f2" stroke-width="1.6"/>
 <text x="100" y="118" text-anchor="start" fill="#16244a" font-size="30" font-weight="730">Agent Runtime</text>

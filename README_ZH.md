@@ -26,15 +26,22 @@
 
 ## MemOS 3.0 星云带来了什么？
 
-**Project Memory（项目记忆）** 是我们走向人与 Agent 协同进化的第一步。
+**从个体进化到协同进化。** MemOS 3.0 让人与 Agent 从彼此的实践中学习，并用任务结果改进系统管理和使用记忆的方式。
 
-- **共享记忆**　你在 Claude Code 里验证过的方法，同一项目的同事可以在 Codex 里查到，并回看当时的操作记录。
-- **记忆更新**　同事发现例外，团队据此修订决定。Agent 能查到哪一版仍然有效、为什么改、还有哪些分歧。
-- **协同进化**　你打开新会话，Agent 找到了同事的反例。你们一起改进方法，再把验证结果分享给团队。
+| 核心能力 | 解决什么问题 | 状态 |
+| --- | --- | --- |
+| **[项目记忆](#demo)** | 让团队跨 Agent 共享经验、追溯决策，并根据新证据修订结论。 | 🟢 Available |
+| **协同记忆调度** | 根据任务和成员分工，决定何时把哪些经验提供给谁。 | 🟡 Coming Soon |
+| **原生记忆融合** | 通过 MemOS × MemT，让模型在推理时直接读取已授权的经验。 | 🟡 Coming Soon |
+| **策略学习** | 比较多次任务的结果，改进记忆的生成、管理和调度策略。 | 🟡 Coming Soon |
+
+[查看 MemOS 3.0 整体架构 →](#architecture)
 
 <a id="demo"></a>
 
-## 项目记忆检索演示
+## 第一步 · 项目记忆（Project Memory）
+
+你在 Claude Code 里验证过的方法，同事可以在 Codex 里找到，并回看当时的操作记录。
 
 <img width="100%" src="./assets/readme/project-memory-demo-placeholder.svg" alt="演示视频即将上线"/>
 
@@ -160,7 +167,7 @@ MemOS 让多组成员与 Agent 在各自的运行环境中并行探索。团队�
 
 </details>
 
-**实现范围**　图中星号标出研究方向，包括跨主体联合调度、MemOS × MemT 原生模型协同，以及通过跨任务评估学习记忆管理与调度策略。开源实现可查阅 [MemCube](./src/memos/mem_cube)、[记忆调度](./src/memos/mem_scheduler)、[项目记忆](./src/memos/project_memory)、[决策修订](./src/memos/project_memory/DECISION_STATUS.md)和[检索](./src/memos/project_memory/retrieval.py)。
+**实现范围**　图中星号标出即将推出的能力，包括跨主体联合调度、MemOS × MemT 原生模型协同，以及通过跨任务评估学习记忆管理与调度策略。开源实现可查阅 [MemCube](./src/memos/mem_cube)、[记忆调度](./src/memos/mem_scheduler)、[项目记忆](./src/memos/project_memory)、[决策修订](./src/memos/project_memory/DECISION_STATUS.md)和[检索](./src/memos/project_memory/retrieval.py)。
 
 ## 用 MemOS 构建应用
 
@@ -176,7 +183,7 @@ Project Memory 让人和 Agent 通过共享证据改进协作方法。我们称�
 
 - **独立探索**　什么时候共享旧经验反而会限制新发现？
 - **记忆整理**　Agent 能否在空闲时合并重复经验，同时保留反例与出处？
-- **模型学习**　如何让模型从经过授权的经验中学习？这是 MemOS × MemT 的研究方向。
+- **模型学习**　如何让模型从经过授权的经验中学习？
 
 ## 常见问题
 

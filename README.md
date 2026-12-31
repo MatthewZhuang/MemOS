@@ -23,15 +23,22 @@
 
 ## What's new in MemOS 3.0 Nebula
 
-**Project Memory** is our first step toward human–agent co-evolution.
+**From individual evolution to co-evolution.** MemOS 3.0 helps people and agents learn from each other. The goal is to use task outcomes to improve how the system manages and applies memory.
 
-- **Shared memory.** You test a method in Claude Code. A teammate using Codex can find the steps, when they apply, and the original conversation.
-- **Evolving memory.** Your teammate finds an exception and the team revises its decision. Agents can trace the change and distinguish current decisions from older versions and open disagreements.
-- **Co-evolution.** In a fresh session, your agent brings back the exception. Together you refine the method and record what worked for the next person.
+| Capability | What it does | Status |
+| --- | --- | --- |
+| **[Project Memory](#demo)** | Share experience across agents, trace decisions and revise them as new evidence emerges. | 🟢 Available |
+| **Collaborative Memory Scheduling** | Decide who needs which experience and when, based on the task and each participant’s role. | 🟡 Coming Soon |
+| **Native Memory Integration** | Let models read authorized experience directly during inference through MemOS × MemT. | 🟡 Coming Soon |
+| **Policy Learning** | Compare outcomes across tasks to improve how the system creates, manages and schedules memories. | 🟡 Coming Soon |
+
+[Explore the MemOS 3.0 architecture →](#architecture)
 
 <a id="demo"></a>
 
-## Project Memory retrieval demo
+## Project Memory — The First Step
+
+You test a method in Claude Code. A teammate using Codex can find it and review the steps you took.
 
 <img width="100%" src="./assets/readme/project-memory-demo-placeholder.svg" alt="Demo coming soon"/>
 
@@ -157,7 +164,7 @@ People work with multiple agents in parallel. Each group can contribute verified
 
 </details>
 
-**Implementation status.** Asterisks mark research directions, including joint allocation across participants, the MemOS × MemT interface and learning memory management and scheduling policies across tasks. The open-source tree includes [MemCube](./src/memos/mem_cube), [memory scheduling](./src/memos/mem_scheduler), [Project Memory](./src/memos/project_memory), [decision revisions](./src/memos/project_memory/DECISION_STATUS.md) and [retrieval](./src/memos/project_memory/retrieval.py).
+**Implementation status.** Asterisks mark upcoming capabilities, including joint allocation across participants, the MemOS × MemT interface and learning memory management and scheduling policies across tasks. The open-source tree includes [MemCube](./src/memos/mem_cube), [memory scheduling](./src/memos/mem_scheduler), [Project Memory](./src/memos/project_memory), [decision revisions](./src/memos/project_memory/DECISION_STATUS.md) and [retrieval](./src/memos/project_memory/retrieval.py).
 
 ## Build with MemOS
 
@@ -173,7 +180,7 @@ Project Memory gives people and agents a way to improve how they work together t
 
 - **Independent exploration.** When does sharing past experience prevent a new discovery?
 - **Memory consolidation.** Can idle agents merge duplicate advice while preserving exceptions and sources?
-- **Model learning.** How can a model learn from experiences people have authorized it to use? This is a research direction for MemOS × MemT.
+- **Model learning.** How can a model learn from experiences people have authorized it to use?
 
 ## FAQ
 
