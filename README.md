@@ -134,18 +134,37 @@ These user memory and agent task results predate Project Memory.
 
 ## MemOS 3.0 architecture
 
-MemOS uses [MemCube](./src/memos/mem_cube) to manage textual, activation and parametric memory. **User Memory** keeps track of an individual's preferences and history. **Project Memory** organizes decisions, experience and sources by topic so authorized teammates and agents can use them together.
+People work with multiple agents in parallel. Each group can contribute verified methods and counterexamples to shared memory. Other groups can apply those methods, test their limits and return revisions with evidence that the original contributors can inspect.
 
-![Four layers of MemOS 3.0. Memory infrastructure supports governance and application. Task outcomes inform memory revisions, while evaluation across tasks informs policy updates.](./assets/readme/memos-3-architecture-en.svg)
+![MemOS 3.0 layered architecture. Memory infrastructure supports organization and orchestration. Explicit memory and model-native state connect to Agent Runtime. Separate feedback paths revise memory and improve allocation policies.](./assets/readme/memos-3-architecture-en.svg)
 
-In the [startup timeout example](#demo), the same task record helps answer two questions.
+**From memory to action.** The infrastructure stores content, versions and sources. Memory organization separates personal experience from knowledge a team can share. The scheduler chooses what to deliver, to whom and when, including when to let participants explore independently. Two paths connect memory to the **Agent Runtime**.
 
-- **Revise memory.** Which decision still applies? The team changes the timeout from 60 to 90 seconds after a cold start test, keeping the previous value and the evidence for the change.
-- **Update policy.** When should the agent see that decision? Compare outcomes across tasks to see whether showing it during configuration works better than waiting for the agent to ask.
+- **Explicit memory.** People inspect conclusions, conditions and supporting evidence. Agents use context or skills and test the results in their environment.
+- **Model-native memory (MemOS × MemT).** MemOS selects authorized versions. MemT writes experience to model-local state and reads it during inference. State identifiers link back to the input versions so a revision can flag affected states for review.
 
-Purple dashed lines mark two research directions. One explores how to learn policies across tasks. The other studies how MemT can use memory during model inference.
+**From action to learning.** The same execution can change both what the system remembers and how it uses memory.
 
-[Memory scheduler](./src/memos/mem_scheduler) · [Project Memory](./src/memos/project_memory) · [Decision states and evidence](./src/memos/project_memory/DECISION_STATUS.md) (Chinese) · [Cross-session smoke test](./docker/project-memory/smoke.py)
+- **Memory feedback.** New evidence returns to the organization layer. Revisions preserve sources and disagreements while updating the current version and its conditions. The next participant can trace the change back to its evidence.
+- **Policy Learning.** Cross-task evaluation compares the effects of sharing, deferring and independent exploration on later performance. A candidate policy must pass independent review before it changes allocation.
+
+<details open>
+<summary><strong>System layers, responsibilities and interfaces</strong></summary>
+
+| Module | Responsibility | Output and destination |
+| --- | --- | --- |
+| **Agent Runtime** | People and their agents connect through plugins, MCP or APIs. The runtime distinguishes identities, sessions, tool calls and environmental observations. | Authorized actions and outcomes feed memory organization and evaluation. |
+| **Explicit memory** | Adapters recheck permissions and versions before presenting evidence to people or providing agents with context and skills. | Content, recipients and delivery receipts are linked to the task. |
+| **Model-native memory** | MemOS tracks input order, permissions and model versions. MemT manages writes, retention and reads of local state. | Inference reads local state. State identifiers and version dependencies return to MemOS. |
+| **Memory orchestration** | Resolve resources by task, identity and time. Separate mandatory constraints from optional experience. Choose recipients, timing and format within budget. | Runtime adapters receive a plan. The usage record retains the policy version. |
+| **User Memory** | Organize preferences and history within the user scope. Project membership alone grants no access to personal memory. | Authorized sessions receive personal context. |
+| **Collective Memory** | Project Memory uses a Space for membership and access. A Topic connects episodes, decisions, experience and counterexamples. New evidence can support a revision or remain an open objection. | Other participants can retrieve shared knowledge with conditions, history and sources. |
+| **Memory infrastructure** | MemCube manages textual, activation and parametric memory. Storage, indexing and versioning support full-text, vector and graph retrieval. | The scheduler receives permitted revisions and evidence references. |
+| **Policy Learning** | Link plans to deliveries, actions and delayed outcomes. Compare team performance under equal budgets and check for gains and regressions. | Keep the current policy when evidence is insufficient. Release reviewed versions with a rollback target. |
+
+</details>
+
+**Implementation status.** Asterisks mark research directions, including joint allocation across participants, the MemOS × MemT interface and cross-task policy learning. The open-source tree includes [MemCube](./src/memos/mem_cube), [memory scheduling](./src/memos/mem_scheduler), [Project Memory](./src/memos/project_memory), [decision revisions](./src/memos/project_memory/DECISION_STATUS.md) and [retrieval](./src/memos/project_memory/retrieval.py).
 
 ## Build with MemOS
 
