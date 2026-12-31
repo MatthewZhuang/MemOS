@@ -27,8 +27,8 @@
 
 | Capability | What it does | Status |
 | --- | --- | --- |
-| **[Project Memory](#demo)** | Share experience across agents, trace decisions and revise them as new evidence emerges. | 🟢 Available |
-| **Collaborative Memory Scheduling** | Decide who needs which experience and when, based on the task and each participant’s role. | 🟡 Coming Soon |
+| **[Collaborative Memory](#demo)** | Share experience across agents, trace decisions and revise them as new evidence emerges. | 🟢 Available |
+| **Memory Orchestration** | Decide who needs which experience and when, based on the task and each participant’s role. | 🟡 Coming Soon |
 | **Native Memory Integration** | Let models read authorized experience directly during inference through MemOS × MemT. | 🟡 Coming Soon |
 | **Policy Learning** | Compare outcomes across tasks to improve how the system creates, manages and schedules memories. | 🟡 Coming Soon |
 
@@ -36,7 +36,7 @@
 
 <a id="demo"></a>
 
-## Project Memory — The First Step
+## Collaborative Memory in action — Project Memory
 
 You test a method in Claude Code. A teammate using Codex can find it and review the steps you took.
 
