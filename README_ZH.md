@@ -135,13 +135,20 @@ python -m pytest -q \
 
 <a id="architecture"></a>
 
-## 项目记忆的架构
+## MemOS 3.0 整体架构
 
-![项目记忆的写入、组织、检索和反馈路径](./assets/readme/project-memory-flow-zh.svg)
+MemOS 通过 [MemCube](./src/memos/mem_cube) 管理明文、激活和参数记忆。**个人记忆**保留用户的偏好与经历。**项目记忆**按主题组织决策、经验与出处，供获授权的成员和 Agent 共同查阅。
 
-MemOS 在授权的项目空间内，按主题组织会话和工具记录。Agent 可以检索进展、决定与经验，沿着引用查回原始会话。成员验证或修正后，把新证据写回同一空间。
+![MemOS 3.0 四层架构。记忆基础设施支撑治理和应用，任务结果可用于修订记忆，跨任务评估可用于改进使用策略。](./assets/readme/memos-3-architecture-zh.svg)
 
-[项目记忆源码](./src/memos/project_memory) · [决策状态与来源](./src/memos/project_memory/DECISION_STATUS.md) · [跨会话检索测试](./docker/project-memory/smoke.py)
+以[启动超时](#demo)为例，同一份任务记录可以帮助团队回答两个问题。
+
+- **修订记忆**　哪条决定还有效？团队根据冷启动测试，把超时从 60 秒改为 90 秒，保留旧值和变更依据。
+- **更新策略**　什么时候该提醒 Agent？比较多次任务的结果，评估在配置时主动提示和等 Agent 查询，哪种做法更有效。
+
+图中紫色虚线标出两项研究方向，分别是跨任务策略学习和通过 MemT 让记忆参与模型推理。
+
+[记忆调度](./src/memos/mem_scheduler) · [项目记忆](./src/memos/project_memory) · [决策状态与来源](./src/memos/project_memory/DECISION_STATUS.md) · [跨会话检索测试](./docker/project-memory/smoke.py)
 
 ## 用 MemOS 构建应用
 

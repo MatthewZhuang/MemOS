@@ -132,13 +132,20 @@ These user memory and agent task results predate Project Memory.
 
 <a id="architecture"></a>
 
-## Project Memory architecture
+## MemOS 3.0 architecture
 
-![How evidence enters a Space, informs a decision and returns as new evidence](./assets/readme/project-memory-flow-en.svg)
+MemOS uses [MemCube](./src/memos/mem_cube) to manage textual, activation and parametric memory. **User Memory** keeps track of an individual's preferences and history. **Project Memory** organizes decisions, experience and sources by topic so authorized teammates and agents can use them together.
 
-MemOS organizes conversations and tool traces by topic in a project Space. With access, agents can retrieve progress, decisions and experience, then follow citations back to the original sessions. Teammates can test a finding and record new evidence in the same Space.
+![Four layers of MemOS 3.0. Memory infrastructure supports governance and application. Task outcomes inform memory revisions, while evaluation across tasks informs policy updates.](./assets/readme/memos-3-architecture-en.svg)
 
-[Project Memory source](./src/memos/project_memory) · [Decision states and evidence](./src/memos/project_memory/DECISION_STATUS.md) (Chinese) · [Cross-session smoke test](./docker/project-memory/smoke.py)
+In the [startup timeout example](#demo), the same task record helps answer two questions.
+
+- **Revise memory.** Which decision still applies? The team changes the timeout from 60 to 90 seconds after a cold start test, keeping the previous value and the evidence for the change.
+- **Update policy.** When should the agent see that decision? Compare outcomes across tasks to see whether showing it during configuration works better than waiting for the agent to ask.
+
+Purple dashed lines mark two research directions. One explores how to learn policies across tasks. The other studies how MemT can use memory during model inference.
+
+[Memory scheduler](./src/memos/mem_scheduler) · [Project Memory](./src/memos/project_memory) · [Decision states and evidence](./src/memos/project_memory/DECISION_STATUS.md) (Chinese) · [Cross-session smoke test](./docker/project-memory/smoke.py)
 
 ## Build with MemOS
 
