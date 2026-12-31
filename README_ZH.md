@@ -19,7 +19,7 @@
 
 **MemOS 是面向大模型和 AI Agent 的开源记忆操作系统。** 我们希望人与 Agent 能从彼此的实践中学习，共同解决各自难以独立解决的问题。
 
-[3.0 新特性](#whats-new) · [看检索结果](#demo) · [快速开始](#project-memory) · [支持的 Agent](#integrations) · [评测](#evidence) · [架构](#architecture)
+[3.0 新特性](#whats-new) · [Demo](#demo) · [快速开始](#project-memory) · [支持的 Agent](#integrations) · [评测](#evidence) · [架构](#architecture)
 
 <a id="whats-new"></a>
 <a id="project-memory-overview"></a>
@@ -34,21 +34,9 @@
 
 <a id="demo"></a>
 
-## 看一次项目记忆检索
+## 项目记忆检索演示
 
-新会话要配置启动超时。项目里提过三个值，Agent 该用哪一个？
-
-| 项目记录 | 决策状态 | Agent 应如何使用 |
-| --- | --- | --- |
-| **Bo · 90 秒** | `active` | 采用团队确认的新值 |
-| Alice · 60 秒 | `archived` | 解释旧值为何失效。一次冷启动耗时 75 秒 |
-| Chen · 120 秒 | `conflict` | 标记分歧，等待团队确认 |
-
-**当前应设为 90 秒。** 最新一条记录是 Chen 的建议，团队还没有采纳。
-
-这是 MemOS 的响应示例，使用模拟数据，记录之间的关系已预设。
-
-[查看脚本与输出](./examples/project_memory/decision_trace.py) · [在两个 Agent 间试一次完整交接](./examples/project_memory/README_ZH.md)
+<img width="100%" src="./assets/readme/project-memory-demo-placeholder.svg" alt="演示视频即将上线"/>
 
 <a id="project-memory"></a>
 

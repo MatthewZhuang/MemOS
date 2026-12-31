@@ -16,7 +16,7 @@
 
 **MemOS is an open-source memory operating system for LLMs and AI agents.** Our goal is for people and agents to learn from each other and solve problems together that none of them could solve alone.
 
-[What's new](#whats-new) · [See it in action](#demo) · [Quick start](#project-memory) · [Supported agents](#integrations) · [Evaluation](#evidence) · [Architecture](#architecture)
+[What's new](#whats-new) · [Demo](#demo) · [Quick start](#project-memory) · [Supported agents](#integrations) · [Evaluation](#evidence) · [Architecture](#architecture)
 
 <a id="whats-new"></a>
 <a id="project-memory-overview"></a>
@@ -31,21 +31,9 @@
 
 <a id="demo"></a>
 
-## See Project Memory in action
+## Project Memory retrieval demo
 
-Three startup timeouts appear in the project history. Which one should an agent use in a fresh session?
-
-| Project record | Decision state | How to use it |
-| --- | --- | --- |
-| **Bo · 90 s** | `active` | Apply the value the team approved. |
-| Alice · 60 s | `archived` | Explain the change. A cold start took 75 seconds. |
-| Chen · 120 s | `conflict` | Flag the disagreement for review. |
-
-**Use 90 seconds.** Chen’s suggestion is the most recent entry, but the team hasn’t approved it.
-
-This table summarizes a run of the MemOS retrieval response code with synthetic records and predefined relationships.
-
-[Inspect the script and output](./examples/project_memory/decision_trace.py) · [Try a complete handoff between two agents](./examples/project_memory/README.md)
+<img width="100%" src="./assets/readme/project-memory-demo-placeholder.svg" alt="Demo coming soon"/>
 
 <a id="project-memory"></a>
 
